@@ -13,26 +13,31 @@
 
 ## Visual design & UX direction
 
-- Palette: bg `#020509`, cyan `#00eaff`, green `#00ff9d`; dark glass panels, HUD corner brackets, scanline + vignette overlays.
+- Palette: bg `#020509`, cyan `#00eaff`, green `#00ff9d`, text `#eaffff`, muted, line `rgba(0,234,255,.16)`; purple accent kept as existing identity element (langbar gradient, orb glow).
+- Dark glass panels, HUD corner brackets, scanline + vignette overlays (global, via `body::before/::after`).
 - Typography: Inter + JetBrains Mono (Google Fonts) with system fallbacks.
-- Signature animations: typing/deleting hero title ("SHADOWYAR" ↔ "WEB DEVELOPER"), background grid, scan line, spinning orb, radar sweep, scroll-triggered skill meters (IntersectionObserver).
-- Responsive breakpoints at 850px and 500px; accessible mobile menu (Escape key, aria-expanded).
-- All of this must be preserved pixel-faithfully; port CSS custom properties into Tailwind theme tokens.
+- Signature animations: typing/deleting hero title ("SHADOWYAR" ↔ "WEB DEVELOPER", 150ms type / 100ms delete / 1.8s pause), background grid, animated scan line, spinning orb, radar sweep, terminal status rotation (2.2s), scroll-triggered skill meters (IntersectionObserver, 1.4s ease).
+- Responsive breakpoints at 850px and 500px; hero title nowrap clamps must be matched exactly (`clamp(3.3rem,8vw,7.2rem)` desktop, `clamp(2.15rem,12vw,3.6rem)` small screens) — flagged as highest-risk conversion detail.
+- Accessible mobile menu (aria-expanded, close on link click and Escape).
+- Easing constant `cubic-bezier(.2,.8,.2,1)` used throughout.
 
 ## Decisions, constraints & rationale
 
 - Target stack (user-chosen): React + TypeScript + Vite, Tailwind CSS, Supabase (PostgreSQL, Auth, Storage), React Router.
 - Route paths mirror old `.html` filenames (`/`, `/about`, `/skills`, `/projects`, `/contact`) plus protected `/admin`.
-- Migration plan approved structure: Phase 1 visual conversion (no data changes, side-by-side compare) → Phase 2 DB + contact form → Phase 3 auth/admin CRUD/uploads → Phase 4 cleanup. Future admin features exist but are NOT to be implemented yet.
-- No deleting/overwriting originals without explicit migration-plan approval; old static files stay until Phase 1 verified.
+- Approved phase structure: Phase 1 visual conversion (no data changes, side-by-side compare) → Phase 2 DB + contact form → Phase 3 auth/admin CRUD/uploads → Phase 4 cleanup. Future admin features exist but are NOT to be implemented yet.
+- Phase 1 detailed step plan presented (scaffold → Tailwind tokens → single Layout component → pages one at a time → hooks port → audit fixes during port → type-check/build/side-by-side verify); awaiting user sign-off before coding.
+- `src/` structure agreed: `main.tsx`, `App.tsx`, `index.css`, `components/`, `pages/`, `hooks/` (useTypingTitle, useMobileMenu, useRevealBars, useTerminalStatus), `types/`.
+- Header/footer duplicated ×5 pages collapse into one Layout component; skill meter widths become state-driven instead of inline HTML styles.
+- No deleting/overwriting originals without explicit migration-plan approval; old static files stay untouched as reference/fallback until Phase 1 verified and approved.
 - Future schema agreed: `profile`, `skills`, `projects`, `messages` tables + `project-assets` storage bucket; RLS everywhere (public read for published content, admin-only writes); admin role from server-side claims; contact submissions validated/rate-limited via edge function; no service_role key in frontend.
 - Admin authentication will be required for dashboard/write operations (credentials to live in Supabase Auth, never in code).
-- Known issues to fix during port: duplicated header/footer markup ×5, hard-coded content, blink keyframes stray `;`, inline meter widths (move to state-driven animation), duplicate `assets/p/profile.jpg` to remove in Phase 4.
+- Remaining Phase 4 cleanup: remove duplicate `assets/p/profile.jpg`; stray `;` in `@keyframes blink` fixed naturally in new CSS.
 
 ## Open questions & assumptions
 
-- Assumed Supabase over Bolt Database — confirm choice.
+- Supabase recommended for DB/auth/storage (Bolt's provisioned option); user confirmation pending.
 - Storage bucket limits/naming and image sizes not yet specified.
 - Admin account creation flow (single fixed admin vs. invite) undecided.
 - Contact form spam protection details (edge-function rate limits) not yet configured.
-- Phase 1 not yet approved/started; awaiting user sign-off on audit and plan.
+- Phase 1 not yet approved/started; need explicit user go-ahead on the step plan and Supabase choice.

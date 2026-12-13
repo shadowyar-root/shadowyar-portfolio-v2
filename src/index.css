@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 70% 10%, rgba(0, 234, 255, 0.08), transparent 25%),
+      #020509;
+    color: #eaffff;
+    font-family: Inter, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    background: linear-gradient(rgba(255, 255, 255, 0.018) 50%, transparent 50%);
+    background-size: 100% 4px;
+    opacity: 0.25;
+  }
+
+  /* Vignette overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 998;
+    background: radial-gradient(circle, transparent 45%, rgba(0, 0, 0, 0.6));
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-[min(1180px,92%)];
+  }
+}
+
+@layer utilities {
+  @keyframes scan {
+    0% {
+      transform: translateY(-35vh);
+    }
+    100% {
+      transform: translateY(70vh);
+    }
+  }
+
+  @keyframes spin-orb {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes radar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-scan {
+    animation: scan 5s linear infinite;
+  }
+
+  .animate-spin-orb {
+    animation: spin-orb 30s linear infinite;
+  }
+
+  .animate-blink {
+    animation: blink 0.8s infinite;
+  }
+
+  .animate-radar {
+    animation: radar 3s linear infinite;
+  }
+}

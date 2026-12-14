@@ -32,7 +32,7 @@ export function Home() {
             ● SYSTEM ONLINE <b className="text-cyan">//</b> PORTFOLIO v2.0
           </div>
           <h1 className="name-title mb-[22px] block w-max max-w-full whitespace-nowrap text-[clamp(2.15rem,12vw,3.6rem)] leading-[.86] tracking-[-2px] md:text-[clamp(3.3rem,8vw,7.2rem)] md:tracking-[-6px]">
-            <span className="typing text-cyan [text-shadow:0_0_35px_rgba(0,234,255,.3)]">{text}</span>
+            <span className="typing font-normal text-cyan [text-shadow:0_0_35px_rgba(0,234,255,.3)]">{text}</span>
             <span className="caret animate-blink ml-[7px] inline-block h-[.8em] w-[4px] bg-neon align-[-.04em]" />
           </h1>
           <div className="subtitle mb-[18px] font-mono text-base font-semibold tracking-[1px] text-[#b4d2d5]">

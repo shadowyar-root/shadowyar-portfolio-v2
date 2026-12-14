@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const WORDS = ['SHADOWYAR', 'WEB DEVELOPER'];
+const WORDS = ['SHADOWYAR'];
 const DELETE_DELAY = 100;
 const TYPE_DELAY = 150;
 const PAUSE_DELAY = 1800;

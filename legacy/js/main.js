@@ -54,9 +54,9 @@ const typingElement = $('.typing');
 
 if (typingElement) {
   // Keep this list to the two identity labels used by the homepage design.
-  const words = ['SHADOWYAR', 'WEB DEVELOPER'];
+  const words = ['SHADOWYAR', "Junior Web Developer"];
   const deleteDelay = 100; // Delay between deleting characters, in milliseconds.
-  const typeDelay = 150; // Delay between typing characters, in milliseconds.
+  const typeDelay = 200; // Delay between typing characters, in milliseconds.
   const pauseDelay = 1800; // Pause after a complete label is displayed.
   const switchDelay = 500; // Pause before typing the next label.
 
@@ -110,8 +110,8 @@ const terminalOutput = $('.term-output');
 if (terminalOutput) {
   // These messages are visual text only; no terminal command is executed.
   const terminalMessages = [
-    'ShadowYar — student, developer, Linux enthusiast',
-    'HTML · CSS · Python · Linux · English',
+    'ShadowYar — Student, Junior Developer, Linux enthusiast',
+    'HTML · CSS · JavaScript . MySQL . Python · Linux',
     'system status: ONLINE',
   ];
   let messageIndex = 0;

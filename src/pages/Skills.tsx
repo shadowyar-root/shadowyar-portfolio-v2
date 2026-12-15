@@ -7,7 +7,7 @@ export function Skills() {
   const [skills, setSkills] = useState<Skill[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  useRevealBars(skills === null);
+  useRevealBars([skills === null]);
 
   useEffect(() => {
     supabase

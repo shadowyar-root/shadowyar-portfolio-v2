@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '../navLinks';
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -70,9 +70,12 @@ export function Layout({ children }: { children: ReactNode }) {
       </header>
       {children}
       <footer className="border-t border-line py-[30px] font-mono text-[.62rem] font-semibold text-muted">
-        <div className="wrap flex flex-col max-[500px]:leading-8 md:flex-row md:justify-between">
+        <div className="wrap flex flex-col max-[500px]:leading-8 md:flex-row md:items-center md:justify-between">
           <span>SHADOWYAR // DIGITAL IDENTITY</span>
           <span>BUILD. LEARN. EVOLVE.</span>
+          <Link to="/admin" className="transition-colors duration-200 hover:text-cyan">
+            [ ADMIN ]
+          </Link>
         </div>
       </footer>
     </>

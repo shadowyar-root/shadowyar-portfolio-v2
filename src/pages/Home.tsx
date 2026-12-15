@@ -1,5 +1,8 @@
+import { useEffect, useState } from 'react';
 import { useTypingTitle } from '../hooks/useTypingTitle';
 import { useTerminalStatus } from '../hooks/useTerminalStatus';
+import { supabase } from '../lib/supabase';
+import type { SiteProfile } from '../types/content';
 
 const STATS: Array<{ label: string; value: string }> = [
   { label: 'STATUS', value: 'ONLINE' },
@@ -11,6 +14,15 @@ const STATS: Array<{ label: string; value: string }> = [
 export function Home() {
   const { text } = useTypingTitle();
   const termOutput = useTerminalStatus();
+  const [profile, setProfile] = useState<SiteProfile | null>(null);
+
+  useEffect(() => {
+    supabase
+      .from('site_profile')
+      .select('*')
+      .maybeSingle()
+      .then(({ data }) => setProfile((data as SiteProfile | null) ?? null));
+  }, []);
 
   return (
     <main className="hero relative flex min-h-screen items-center overflow-hidden pb-20 pt-[76px]">
@@ -36,7 +48,7 @@ export function Home() {
             <span className="caret animate-blink ml-[7px] inline-block h-[.8em] w-[4px] bg-neon align-[-.04em]" />
           </h1>
           <div className="subtitle mb-[18px] font-mono text-base font-semibold tracking-[1px] text-[#b4d2d5]">
-            WEB DEVELOPMENT // PYTHON // LINUX // ENGLISH
+            {profile?.subtitle ?? 'WEB DEVELOPMENT // PYTHON // LINUX // ENGLISH'}
           </div>
           <p className="lead max-w-[650px] leading-[1.9] text-muted">
             I build modern web experiences, explore Linux systems, and continuously upgrade my
@@ -98,12 +110,12 @@ export function Home() {
           </div>
           <div className="avatar relative aspect-square border border-line bg-[linear-gradient(145deg,rgba(0,234,255,.08),rgba(139,92,246,.05))] p-3 shadow-glow before:absolute before:-left-px before:-top-px before:h-12 before:w-12 before:border-cyan before:[border-width:2px_0_0_2px] before:content-[''] after:absolute after:-bottom-px after:-right-px after:h-12 after:w-12 after:border-cyan after:[border-width:0_2px_2px_0] after:content-['']">
             <img
-              alt="ShadowYar profile photo"
-              src="/profile.jpg"
+              alt={`${profile?.name ?? 'ShadowYar'} profile photo`}
+              src={profile?.avatar_url || '/profile.jpg'}
               className="block h-full w-full object-cover [filter:saturate(.9)_contrast(1.05)]"
             />
             <div className="badge absolute bottom-2.5 left-0 bg-[#050c11] px-3.5 py-[11px] font-mono text-[.62rem] font-bold leading-relaxed text-neon md:-left-[38px] md:bottom-5">
-              ID: SHADOWYAR
+              ID: {profile?.name ?? 'SHADOWYAR'}
               <br />
               ROLE: DEVELOPER
               <br />

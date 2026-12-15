@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useRevealBars } from '../hooks/useRevealBars';
+import { useCallback, useEffect, type DependencyList } from 'react';
 
 const FALLBACK_WIDTH = '65%';
 
 // Animates every .meter i / .langbar i from 0 to its data-width once it
 // enters the viewport. Re-runs when the deps change (e.g. after data loads).
-export function useRevealBars(deps: unknown[] = []): void {
+export function useRevealBars(deps: DependencyList = []): void {
   const run = useCallback(() => {
     const bars = Array.from(
       document.querySelectorAll<HTMLElement>('.meter i, .langbar i'),
@@ -42,5 +41,6 @@ export function useRevealBars(deps: unknown[] = []): void {
 
   useEffect(() => {
     run();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 }

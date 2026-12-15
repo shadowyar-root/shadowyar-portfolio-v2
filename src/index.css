@@ -45,6 +45,22 @@
   .wrap {
     @apply mx-auto w-[min(1180px,92%)];
   }
+
+  .field {
+    @apply border border-line bg-[rgba(3,10,14,.8)] px-3 py-2.5 font-mono text-[.72rem] text-text outline-none transition-colors duration-200 focus:border-cyan;
+  }
+
+  .btn-primary {
+    @apply cursor-pointer border border-cyan bg-[rgba(0,234,255,.04)] px-4 py-2.5 font-mono text-[.65rem] font-bold text-cyan transition-all duration-200 hover:bg-cyan hover:text-[#001014] disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply cursor-pointer border border-line bg-transparent px-3 py-2 font-mono text-[.62rem] font-bold text-muted transition-colors duration-200 hover:border-cyan hover:text-cyan;
+  }
+
+  .btn-danger {
+    @apply cursor-pointer border border-[#ff4268] bg-transparent px-3 py-2 font-mono text-[.62rem] font-bold text-[#ff4268] transition-all duration-200 hover:bg-[#ff4268] hover:text-[#1a040b];
+  }
 }
 
 @layer utilities {

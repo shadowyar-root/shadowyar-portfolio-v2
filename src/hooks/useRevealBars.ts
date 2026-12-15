@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { useRevealBars } from '../hooks/useRevealBars';
 
 const FALLBACK_WIDTH = '65%';
 
 // Animates every .meter i / .langbar i from 0 to its data-width once it
-// enters the viewport, mirroring the original main.js behavior.
-export function useRevealBars(): void {
-  useEffect(() => {
+// enters the viewport. Re-runs when the deps change (e.g. after data loads).
+export function useRevealBars(deps: unknown[] = []): void {
+  const run = useCallback(() => {
     const bars = Array.from(
       document.querySelectorAll<HTMLElement>('.meter i, .langbar i'),
     );
@@ -37,6 +38,9 @@ export function useRevealBars(): void {
     );
 
     bars.forEach((bar) => observer.observe(bar));
-    return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    run();
+  }, deps);
 }
